@@ -35,10 +35,13 @@ bash scripts/run_train_ferret.sh
 ## Citation
 If you find the project helpful, please cite our paper
 ```python
-@article{han2025spatial,
-  title={Spatial Preference Rewarding for MLLMs Spatial Understanding},
-  author={Han, Qiu and Peng, Gao and Lewei, Lu and Xiaoqin, Zhang and Ling, Shao and Shijian, Lu},
-  journal={arXiv preprint arXiv:2510.14374},
-  year={2025}
+@misc{qiu2025spatialpreferencerewardingmllms,
+      title={Spatial Preference Rewarding for MLLMs Spatial Understanding}, 
+      author={Han Qiu and Peng Gao and Lewei Lu and Xiaoqin Zhang and Ling Shao and Shijian Lu},
+      year={2025},
+      eprint={2510.14374},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2510.14374}, 
 }
 ```
