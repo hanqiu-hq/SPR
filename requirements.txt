@@ -1,0 +1,10 @@
+shapely
+deepspeed
+transformers
+accelerate
+sentencepiece
+timm
+jsonlines
+datasets
+trl
+wandb

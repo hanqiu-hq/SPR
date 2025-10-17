@@ -1,0 +1,43 @@
+#!/bin/bash
+
+deepspeed ./train/ferret_train_dpo_lora.py \
+    --lora_enable True --lora_r 128 --lora_alpha 256 --mm_projector_lr 2e-5 \
+    --deepspeed ./scripts/zero2.json \
+    --model_name_or_path /path/to/ferret-7b-v1-3 \
+    --version v1 \
+    --data_path ./datasets/region_rlhf/dpo_data/ferret_10k.json \
+    --image_folder ./datasets/region_rlhf/images \
+    --vision_tower openai/clip-vit-large-patch14-336 \
+    --mm_vision_select_layer -2 \
+    --mm_use_im_start_end False \
+    --mm_use_im_patch_token False \
+    --bf16 True \
+    --output_dir output/ferret_lora \
+    --num_train_epochs 1 \
+    --per_device_train_batch_size 16\
+    --per_device_eval_batch_size 1 \
+    --gradient_accumulation_steps 1 \
+    --evaluation_strategy "no" \
+    --save_strategy "steps" \
+    --save_steps 250 \
+    --save_only_model False \
+    --save_total_limit 1 \
+    --learning_rate 2e-4 \
+    --weight_decay 0. \
+    --warmup_ratio 0.03 \
+    --lr_scheduler_type "cosine" \
+    --logging_steps 1 \
+    --tf32 True \
+    --model_max_length 1024 \
+    --gradient_checkpointing True \
+    --dataloader_num_workers 4 \
+    --lazy_preprocess True \
+    --report_to wandb \
+    --add_region_feature True \
+    --region_geo_sampler True \
+    --sampler_pooler_mode 'max' \
+    --add_region_feature True \
+    --refer_previous_point False \
+    --resized_image_h 336 \
+    --resized_image_w 336 \
+    --save_vision_tower True
